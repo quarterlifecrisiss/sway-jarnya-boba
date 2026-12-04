@@ -82,9 +82,15 @@ function go(p){
 }
 function esc(t){return t.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var inv=$(".inv");
-function openInv(){inv.classList.add("open")}
-function closeInv(){inv.classList.remove("open")}
+function syncInvSpace(){
+ var sheet=inv.classList.contains("open")&&window.matchMedia("(max-width:1024px)").matches;
+ document.documentElement.style.setProperty("--inv-space",(sheet?inv.offsetHeight+12:0)+"px");
+}
+function openInv(){inv.classList.add("open");syncInvSpace()}
+function closeInv(){inv.classList.remove("open");syncInvSpace()}
 $("#invClose").addEventListener("click",closeInv);
+if(window.ResizeObserver)new ResizeObserver(syncInvSpace).observe(inv);
+window.addEventListener("resize",syncInvSpace);
 
 document.addEventListener("click",function(e){
  var t=e.target.closest("button");if(!t)return;
@@ -95,8 +101,6 @@ document.addEventListener("click",function(e){
  else if(t.dataset.fav!==undefined){var f=t.dataset.fav;fav[f]=!fav[f];renderGrid()}
  else if(t.dataset.done!==undefined){
   var ord=orders[+t.dataset.done];ord.done=true;save();renderOrders();
-  if(sb&&sbLogin&&ord.sbId)sbLogin.then(function(ok){if(ok)sb.from("orders").update({done:true}).eq("id",ord.sbId).then(function(r){if(r.error)console.warn("Supabase:",r.error.message)})});
-  else pushOrder(ord);
  }
  else if(t.id==="bFav"){onlyFav=!onlyFav;t.classList.toggle("on",onlyFav);renderGrid()}
  else if(t.id==="bSearch"){var q=$("#q");q.style.display=q.style.display==="block"?"none":"block";if(q.style.display==="block")q.focus();else{q.value="";renderGrid()}}
@@ -132,18 +136,15 @@ music.addEventListener("click",function(){
 musicOn(false);
 playMusic();
 
-/* Supabase: pesanan disimpan lokal per browser, cloud hanya salinan milik user anonim itu sendiri */
-var sb=null,sbLogin=null;
+/* Supabase: pesanan disimpan lokal per browser, lalu dikirim sekali ke cloud (write-only) */
+var sb=null;
 function pushOrder(o){
- if(!sb||!sbLogin||o.sbId||o.syncing)return;
+ if(!sb||o.sent||o.sbId||o.syncing)return;
  o.syncing=true;
- sbLogin.then(function(ok){
-  if(!ok||o.sbId){delete o.syncing;return}
-  sb.from("orders").insert({nama:o.nama,tgl:o.tgl,items:o.items,total:o.total,done:!!o.done}).select().single().then(function(r){
-   delete o.syncing;
-   if(r.error||!r.data){if(r.error)console.warn("Supabase:",r.error.message);return}
-   o.sbId=r.data.id;save();
-  });
+ sb.from("orders").insert({nama:o.nama,tgl:o.tgl,items:o.items,total:o.total,done:!!o.done}).then(function(r){
+  delete o.syncing;
+  if(r.error){console.warn("Supabase:",r.error.message);return}
+  o.sent=true;save();
  });
 }
 if(SUPABASE_URL&&SUPABASE_KEY){
@@ -151,11 +152,7 @@ if(SUPABASE_URL&&SUPABASE_KEY){
  s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
  s.onload=function(){
   sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  sbLogin=sb.auth.signInAnonymously().then(function(r){
-   if(r.error){console.warn("Supabase: login anonim gagal, pesanan hanya tersimpan lokal:",r.error.message);return false}
-   return true;
-  });
-  sbLogin.then(function(ok){if(ok)orders.slice().forEach(pushOrder)});
+  orders.slice().forEach(pushOrder);
  };
  s.onerror=function(){console.warn("Supabase: gagal memuat library, data tetap tersimpan lokal")};
  document.head.appendChild(s);

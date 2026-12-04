@@ -5,6 +5,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0 auto;max-width:1600px;background:var(--bg);color:var(--ink);font-family:Helvetica,Arial,sans-serif;padding:28px 36px}
 #pg-menu,#pg-kasir{transition:opacity .15s ease,transform .15s ease}
+#pg-menu{padding-bottom:var(--inv-space,0px)}
 .page-leave{opacity:0;transform:translateY(-8px);pointer-events:none}
 .page-enter{animation:page-in .28s ease both}
 @keyframes page-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
