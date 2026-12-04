@@ -44,6 +44,11 @@ h2{font-size:34px;margin:20px 0 14px}
 .dots{position:absolute;bottom:0;left:0;right:0;display:flex;gap:6px;justify-content:center}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);opacity:.4}
 .dots i.on{opacity:1;background:var(--ink)}
+.inv{display:none;position:relative}
+.inv.open{display:block;animation:inv-in .3s ease both}
+@keyframes inv-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.inv-x{display:none}
+#invBack{display:none}
 .inv h3{font-size:34px;margin:0}
 #nama{display:block;width:100%;border:0;border-bottom:1px dashed var(--line);background:none;color:var(--ink);font-size:26px;padding:2px 0;outline:none}
 .date{margin:8px 0 14px}
@@ -98,3 +103,12 @@ h2{font-size:28px;margin:16px 0 12px}
 .row{grid-area:row;justify-content:flex-start;gap:4px;margin-top:0}
 .hero{display:none}
 }
+@media(max-width:1024px){
+.inv{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:560px;margin:0 auto;max-height:85vh;overflow:auto;overscroll-behavior:contain;border-radius:28px 28px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.inv.open{display:block;animation:sheet-in .3s cubic-bezier(.2,.8,.2,1) both}
+.inv-x{display:flex;position:absolute;top:12px;right:12px;width:36px;height:36px;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--chip);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+#invBack{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s ease}
+#invBack.show{opacity:1;pointer-events:auto}
+}
+@keyframes sheet-in{from{transform:translateY(110%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.inv.open{animation:none}#invBack{transition:none}}
