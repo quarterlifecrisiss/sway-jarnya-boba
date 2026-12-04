@@ -26,8 +26,8 @@ var IMG=[
 ];
 function cup(p){return '<img src="'+IMG[P.indexOf(p)]+'" alt="'+p.n+'" draggable="false">'}
 var fav={}, cart={}, cat="All Menu", onlyFav=false, orders=[];
-try{orders=JSON.parse(localStorage.getItem("sjb_orders")||"[]")}catch(e){orders=[]}
-function save(){try{localStorage.setItem("sjb_orders",JSON.stringify(orders))}catch(e){}}
+try{orders=JSON.parse(localStorage.getItem("sjb_orders_v2")||"[]")}catch(e){orders=[]}
+function save(){try{localStorage.setItem("sjb_orders_v2",JSON.stringify(orders))}catch(e){}}
 var today=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"2-digit",month:"short",year:"numeric"}).replace(/,/g,",");
 $("#tgl").textContent=today;
 
@@ -70,7 +70,7 @@ var going=false;
 function go(p){
  var from=$("#pg-"+(p==="menu"?"kasir":"menu")),to=$("#pg-"+p);
  if(going||!to.hidden)return;
- if(p==="kasir"){renderOrders();syncOrders()}
+ if(p==="kasir")renderOrders();
  if(from.hidden){to.hidden=false;window.scrollTo(0,0);return}
  going=true;from.classList.add("page-leave");
  setTimeout(function(){
@@ -127,7 +127,7 @@ music.addEventListener("click",function(){
 musicOn(false);
 playMusic();
 
-/* Supabase: pesanan tetap disimpan lokal, lalu disalin ke cloud saat online */
+/* Supabase: pesanan disimpan lokal per browser, cloud hanya salinan (tidak dibaca balik) */
 var sb=null;
 function pushOrder(o){
  if(!sb||o.sbId||o.syncing)return;
@@ -138,25 +138,12 @@ function pushOrder(o){
   o.sbId=r.data.id;save();
  });
 }
-function syncOrders(){
- if(!sb)return;
- sb.from("orders").select("id,nama,tgl,items,total,done").order("created_at").then(function(r){
-  if(r.error){console.warn("Supabase:",r.error.message);return}
-  (r.data||[]).forEach(function(c){
-   var o=orders.find(function(x){return x.sbId===c.id});
-   if(o){o.nama=c.nama;o.tgl=c.tgl;o.items=c.items;o.total=c.total;o.done=c.done}
-   else orders.push({sbId:c.id,nama:c.nama,tgl:c.tgl,items:c.items,total:c.total,done:c.done});
-  });
-  save();renderOrders();
-  orders.slice().forEach(pushOrder);
- });
-}
 if(SUPABASE_URL&&SUPABASE_KEY){
  var s=document.createElement("script");
  s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
  s.onload=function(){
   sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  syncOrders();
+  orders.slice().forEach(pushOrder);
  };
  s.onerror=function(){console.warn("Supabase: gagal memuat library, data tetap tersimpan lokal")};
  document.head.appendChild(s);
