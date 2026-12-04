@@ -2,14 +2,14 @@
 var SUPABASE_URL="https://cwdqlxgquwucyxjgpfxu.supabase.co", SUPABASE_KEY="sb_publishable_S2NsXNwTO7AZcPjxoz6Bew_2QlYzk7U";
 
 var P=[
- {n:"Brown Sugar Boba",d:"Milk tea, brown sugar syrup, tapioca pearl.",c:"Signature",a:"#f1d9b0",b:"#c9801f"},
- {n:"Taro Milk Tea",d:"Taro creamy, fresh milk, tapioca pearl.",c:"Milk Tea",a:"#e3d4f0",b:"#8a63b8"},
- {n:"Matcha Latte",d:"Japanese matcha, fresh milk, boba.",c:"Signature",a:"#cfe3a5",b:"#6f9b2c"},
- {n:"Thai Tea Boba",d:"Thai tea, creamy milk, tapioca pearl.",c:"Milk Tea",a:"#f6b273",b:"#e0590f"},
- {n:"Original Milk Tea",d:"Classic black tea, milk, tapioca pearl.",c:"Milk Tea",a:"#e5c9a0",b:"#b07a45"},
- {n:"Strawberry Milk Boba",d:"Strawberry, fresh milk, tapioca pearl.",c:"Fruit Series",a:"#fbd3dc",b:"#d9304f"},
- {n:"Chocolatte Milk Boba",d:"Rich chocolate, fresh milk, tapioca pearl.",c:"Signature",a:"#c79a84",b:"#6b3a2a"},
- {n:"Mango Fruit Tea",d:"Mango, tea, fruit jelly, tapioca pearl.",c:"Fruit Series",a:"#ffe27a",b:"#f4a50c"}
+ {n:"Broken Home Brownie",d:"Milk tea, brown sugar syrup, tapioca pearl.",c:"Signature",a:"#f1d9b0",b:"#c9801f"},
+ {n:"Taro Lonely Child",d:"Taro creamy, fresh milk, tapioca pearl.",c:"Milk Tea",a:"#e3d4f0",b:"#8a63b8"},
+ {n:"Matcha One-Sided Lover",d:"Japanese matcha, fresh milk, boba.",c:"Signature",a:"#cfe3a5",b:"#6f9b2c"},
+ {n:"Thai Without You",d:"Thai tea, creamy milk, tapioca pearl.",c:"Milk Tea",a:"#f6b273",b:"#e0590f"},
+ {n:"Original Second Choice",d:"Classic black tea, milk, tapioca pearl.",c:"Milk Tea",a:"#e5c9a0",b:"#b07a45"},
+ {n:"Strawberry Stranger Danger",d:"Strawberry, fresh milk, tapioca pearl.",c:"Fruit Series",a:"#fbd3dc",b:"#d9304f"},
+ {n:"Choco False Promises",d:"Rich chocolate, fresh milk, tapioca pearl.",c:"Signature",a:"#c79a84",b:"#6b3a2a"},
+ {n:"Mango Broken Heart",d:"Mango, tea, fruit jelly, tapioca pearl.",c:"Fruit Series",a:"#ffe27a",b:"#f4a50c"}
 ];
 var PRICE=10000, CATS=["All Menu","Milk Tea","Signature","Fruit Series"];
 var $=function(s){return document.querySelector(s)};
