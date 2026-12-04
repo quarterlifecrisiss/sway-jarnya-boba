@@ -116,7 +116,7 @@ var bgm=document.getElementById("bgm"),music=document.getElementById("music");
 bgm.volume=0.35;
 function musicOn(on){
  music.classList.toggle("off",!on);
- music.textContent=on?"🔊 Matikan musik":"🔇 Nyalakan musik";
+ music.querySelector("span").textContent=on?"Matikan musik":"Nyalakan musik";
  music.setAttribute("aria-pressed",on);
  music.setAttribute("aria-label",on?"Matikan musik":"Nyalakan musik");
 }
