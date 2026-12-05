@@ -2,14 +2,14 @@
 var SUPABASE_URL="https://cwdqlxgquwucyxjgpfxu.supabase.co", SUPABASE_KEY="sb_publishable_S2NsXNwTO7AZcPjxoz6Bew_2QlYzk7U";
 
 var P=[
- {n:"Broken Home Brownie",d:"Milk tea, brown sugar syrup, tapioca pearl.",c:"Signature",a:"#f1d9b0",b:"#c9801f"},
- {n:"Taro Lonely Child",d:"Taro creamy, fresh milk, tapioca pearl.",c:"Milk Tea",a:"#e3d4f0",b:"#8a63b8"},
- {n:"Matcha One-Sided Lover",d:"Japanese matcha, fresh milk, boba.",c:"Signature",a:"#cfe3a5",b:"#6f9b2c"},
- {n:"Thai Without You",d:"Thai tea, creamy milk, tapioca pearl.",c:"Milk Tea",a:"#f6b273",b:"#e0590f"},
- {n:"Original Second Choice",d:"Classic black tea, milk, tapioca pearl.",c:"Milk Tea",a:"#e5c9a0",b:"#b07a45"},
- {n:"Strawberry Stranger Danger",d:"Strawberry, fresh milk, tapioca pearl.",c:"Fruit Series",a:"#fbd3dc",b:"#d9304f"},
- {n:"Choco False Promises",d:"Rich chocolate, fresh milk, tapioca pearl.",c:"Signature",a:"#c79a84",b:"#6b3a2a"},
- {n:"Mango Broken Heart",d:"Mango, tea, fruit jelly, tapioca pearl.",c:"Fruit Series",a:"#ffe27a",b:"#f4a50c"}
+ {n:"Broken Home Brownie",d:"Rich brown sugar syrup blended with creamy milk and chewy tapioca pearls. A comforting sweetness for those who never really felt at home.",c:"Signature",a:"#f1d9b0",b:"#c9801f"},
+ {n:"Taro Lonely Child",d:"Smooth and creamy taro milk with a delicate sweetness. Made for the lonely souls who smile in public but feel empty inside.",c:"Milk Tea",a:"#e3d4f0",b:"#8a63b8"},
+ {n:"Matcha One-Sided Lover",d:"Earthy matcha meets silky milk and chewy pearls. A little bitter, a little sweet, just like loving someone who never feels the same.",c:"Signature",a:"#cfe3a5",b:"#6f9b2c"},
+ {n:"Thai Without You",d:"Bold and aromatic Thai tea blended with creamy milk and chewy pearls. Sweet enough to forget someone, at least for a moment.",c:"Milk Tea",a:"#f6b273",b:"#e0590f"},
+ {n:"Original Second Choice",d:"Classic black tea blended with creamy milk and chewy tapioca pearls. Nothing fancy, just a timeless taste for those who are tired of being someone's backup plan.",c:"Milk Tea",a:"#e5c9a0",b:"#b07a45"},
+ {n:"Strawberry Stranger Danger",d:"Sweet strawberry blended with creamy milk and chewy pearls. Pretty in pink, but don't get too attached. Not everyone who looks sweet is safe.",c:"Fruit Series",a:"#fbd3dc",b:"#d9304f"},
+ {n:"Choco False Promises",d:"Deep chocolate flavor mixed with creamy milk and chewy pearls. Rich, sweet, and full of promises that taste too good to be true.",c:"Signature",a:"#c79a84",b:"#6b3a2a"},
+ {n:"Mango Broken Heart",d:"Refreshing mango fruit tea with a tropical sweetness and chewy pearls. A little sunshine for a heart that's been through too many rainy days.",c:"Fruit Series",a:"#ffe27a",b:"#f4a50c"}
 ];
 var PRICE=10000, CATS=["All Menu","Milk Tea","Signature","Fruit Series"];
 var $=function(s){return document.querySelector(s)};
