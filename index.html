@@ -13,7 +13,10 @@
 <section id="pg-menu">
   <header>
     <div><h1>Sway-jarnya Boba <small class="hand">Menu</small></h1><p class="tag hand">Life doesn't always go your way, but at least your boba does.</p></div>
-    <button class="pill hand" data-go="kasir">Halaman Kasir</button>
+    <div class="acts">
+      <button class="pill hand" id="bSaran" type="button">Saran Menu</button>
+      <button class="pill hand" data-go="kasir">Halaman Kasir</button>
+    </div>
   </header>
   <div class="layout">
     <div class="card">
@@ -55,6 +58,16 @@
 
 <audio id="bgm" src="asset/Sway.mp3" loop preload="auto"></audio>
 <button id="music" class="off" type="button" aria-label="Nyalakan musik" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path class="wave" d="M16 9a4 4 0 0 1 0 6"></path><line class="slash" x1="4" y1="4" x2="20" y2="20"></line></svg><span>Nyalakan musik</span></button>
+<dialog id="saranBox" class="saran" aria-labelledby="saranTitle">
+  <button class="x" id="saranClose" type="button" aria-label="Tutup">&times;</button>
+  <form id="saranForm">
+    <h3 id="saranTitle">Saran Menu Baru</h3>
+    <input id="saranNama" class="hand" placeholder="Nama kamu (boleh kosong)" maxlength="30">
+    <textarea id="saranIsi" class="hand" placeholder="Menu apa yang kamu mau?" maxlength="200" rows="3"></textarea>
+    <button class="pill hand" id="saranKirim" type="submit">Kirim Saran</button>
+    <p class="msg hand" id="saranMsg"></p>
+  </form>
+</dialog>
 <script src="script.js"></script>
 </body>
 </html>

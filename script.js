@@ -118,6 +118,22 @@ document.addEventListener("click",function(e){
   go("kasir");
  }
 });
+var saranBox=$("#saranBox");
+$("#bSaran").addEventListener("click",function(){$("#saranMsg").textContent="";$("#saranMsg").style.color="";saranBox.showModal()});
+$("#saranClose").addEventListener("click",function(){saranBox.close()});
+$("#saranForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var msg=$("#saranMsg"),isi=$("#saranIsi").value.trim();
+ msg.style.color="";
+ if(!isi){msg.textContent="Tulis menu yang kamu mau dulu ya.";return}
+ if(!sb){msg.textContent="Saran belum bisa dikirim, coba lagi nanti.";return}
+ var btn=$("#saranKirim");btn.disabled=true;
+ sb.from("suggestions").insert({nama:$("#saranNama").value.trim()||"Anonim",saran:isi}).then(function(r){
+  btn.disabled=false;
+  if(r.error){console.warn("Supabase:",r.error.message);msg.textContent="Gagal mengirim, coba lagi.";return}
+  $("#saranForm").reset();msg.style.color="#2e7d32";msg.textContent="Makasih! Saran kamu sudah terkirim.";
+ });
+});
 $("#q").addEventListener("input",renderGrid);
 renderChips();renderGrid();renderCart();
 

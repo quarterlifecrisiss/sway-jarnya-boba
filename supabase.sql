@@ -28,6 +28,23 @@ create policy "orders insert" on public.orders for insert with check (true);
 
 create index if not exists orders_created_at_idx on public.orders (created_at);
 
--- Harus muncul satu baris: orders insert | INSERT | true
-select policyname, cmd, with_check from pg_policies
-where schemaname = 'public' and tablename = 'orders';
+-- Saran menu baru dari pengunjung.
+create table if not exists public.suggestions (
+  id uuid primary key default gen_random_uuid(),
+  nama text not null default 'Anonim',
+  saran text not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.suggestions enable row level security;
+drop policy if exists "suggestions insert" on public.suggestions;
+grant insert on public.suggestions to anon, authenticated;
+create policy "suggestions insert" on public.suggestions for insert with check (true);
+-- Tanpa policy select: saran dibaca pemilik lewat Dashboard → Table Editor.
+create index if not exists suggestions_created_at_idx on public.suggestions (created_at);
+
+-- Harus muncul dua baris dengan with_check = true:
+-- orders insert | INSERT | true
+-- suggestions insert | INSERT | true
+select tablename, policyname, cmd, with_check from pg_policies
+where schemaname = 'public' and tablename in ('orders', 'suggestions');

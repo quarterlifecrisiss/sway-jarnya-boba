@@ -59,6 +59,14 @@ h2{font-size:34px;margin:20px 0 14px}
 .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;gap:10px}
 .foot small{font-size:13px}.total{font-size:40px;font-weight:700}.total sup{font-size:16px}
 .msg{color:#e53935;font-size:14px;min-height:18px;margin:6px 0 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+dialog.saran{position:relative;border:0;border-radius:28px;padding:26px;width:min(440px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+dialog.saran::backdrop{background:rgba(0,0,0,.45)}
+.saran h3{margin:0 0 6px;font-size:30px}
+.saran input,.saran textarea{display:block;width:100%;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:inherit;padding:10px 14px;margin-top:10px}
+.saran textarea{resize:vertical;min-height:80px}
+.saran .x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer}
+.saran .pill{margin-top:12px}
 .orders{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px;align-items:flex-start}
 .ord{width:min(100%,340px);text-align:center}
 .ord h4{font-size:32px;margin:0}.ord .hand{font-size:24px;margin:2px 0}
